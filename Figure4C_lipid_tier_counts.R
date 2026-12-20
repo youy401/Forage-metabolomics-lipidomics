@@ -4,8 +4,8 @@
 # A lipid is considered detected when it was measured in at least two of
 # the three technical replicates. Features with identical annotations
 # (same Best Match, m/z error, and MS/MS score) are counted once.
-# Input : lipid table with missing values (one sheet per forage sample,
-#         AF ... SN; replicate columns named <sample>_1 to <sample>_3)
+# Input : data/Forage_lipids_LC-MSMS_tiered_annotation.xlsx (figshare), one sheet
+#         per forage sample (AF ... SN; replicate columns <sample>_1 to <sample>_3)
 # Output: output/Figure4C_lipid_tier_counts.png and tier summary table
 # =====================================================================
 library(tidyverse)
@@ -15,7 +15,7 @@ library(scales)
 library(forcats)
 
 # ---- Input / output (relative to the working directory) ----
-file_path <- "data/lipids_by_sample_missing_values.xlsx"
+file_path <- "data/Forage_lipids_LC-MSMS_tiered_annotation.xlsx"
 out_dir   <- "output"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
